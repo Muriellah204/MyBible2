@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./bootstrap5/bootstrap.min.css">
+
+  <script>
+    var bokyLabel = [
+      { label: "Genesisy", fic: "Genesisy" },
+      { label: "Eksodosy", fic: "Eksodosy" },
+      { label: "Levitikosy", fic: "Levitikosy" },
+      { label: "Nomery", fic: "Nomery" },
+      { label: "Deotornomia", fic: "Deotornomia" },
+      { label: "Josoa", fic: "Josoa" },
+      { label: "Mpitsara", fic: "Mpitsara" },
+      { label: "Rota", fic: "Rota" },
+      { label: "Samoela Voalohany", fic: "Samoela_1" },
+      { label: "Samoela Faharoa", fic: "Samoela_2" },
+      { label: "Mpanjaka Voalohany", fic: "Mpanjaka_1" },
+      { label: "Mpanjaka Faharoa", fic: "Mpanjaka_2" },
+      { label: "Tantara Voalohany", fic: "Tantara_1" },
+      { label: "Tantara Faharoa", fic: "Tantara_2" },
+      { label: "Ezra", fic: "Ezra" },
+      { label: "Nehemia", fic: "Nehemia" },
+      { label: "Estera", fic: "Estera" },
+      { label: "Joba", fic: "Joba" },
+      { label: "Salamo", fic: "Salamo" },
+      { label: "Ohabolana", fic: "Ohabolana" },
+      { label: "Mpitoriteny", fic: "Mpitoriteny" },
+      { label: "Tonon-kiran'i Solomona", fic: "Tononkira" },
+      { label: "Isaia", fic: "Isaia" },
+      { label: "Jeremia", fic: "Jeremia" },
+      { label: "Fitomaniana", fic: "Fitomaniana" },
+      { label: "Ezekiela", fic: "Ezekiela" },
+      { label: "Daniela", fic: "Daniela" },
+      { label: "Hosea", fic: "Hosea" },
+      { label: "Joela", fic: "Joela" },
+      { label: "Amosa", fic: "Amosa" },
+      { label: "Obadia", fic: "Obadia" },
+      { label: "Jona", fic: "Jona" },
+      { label: "Mika", fic: "Mika" },
+      { label: "Nahoma", fic: "Nahoma" },
+      { label: "Habakoka", fic: "Habakoka" },
+      { label: "Zefania", fic: "Zefania" },
+      { label: "Hagay", fic: "Hagay" },
+      { label: "Zakaria", fic: "Zakaria" },
+      { label: "Malakia", fic: "Malakia" },
+      { label: "Matio", fic: "Matio" },
+      { label: "Marka", fic: "Marka" },
+      { label: "Lioka", fic: "Lioka" },
+      { label: "Jaona", fic: "Jaona" },
+      { label: "Asan'ny Apostoly", fic: "Asa" },
+      { label: "Romana", fic: "Romana" },
+      { label: "Korintiana Voalohany", fic: "Korintiana_1" },
+      { label: "Korintiana Faharoa", fic: "Korintiana_2" },
+      { label: "Galatiana", fic: "Galatiana" },
+      { label: "Efesiana", fic: "Efesiana" },
+      { label: "Filipiana", fic: "Filipiana" },
+      { label: "Kolosiana", fic: "Kolosiana" },
+      { label: "Kolosiana", fic: "Kolosiana" },
+      { label: "Tesaloniana Voalohany", fic: "Tesaloniana_1" },
+      { label: "Tesaloniana Faharoa", fic: "Tesaloniana_2" },
+      { label: "Timoty Voalohany", fic: "Timoty_1" },
+      { label: "Timoty Faharoa", fic: "Timoty_2" },
+      { label: "Titosy", fic: "Titosy" },
+      { label: "Filemona", fic: "Filemona" },
+      { label: "Hebreo", fic: "Hebreo" },
+      { label: "Jakoba", fic: "Jakoba" },
+      { label: "Petera Voalohany", fic: "Petera_1" },
+      { label: "Petera Faharoa", fic: "Petera_2" },
+      { label: "Jaona Voalohany", fic: "Jaona_1" },
+      { label: "Jaona Faharoa", fic: "Jaona_2" },
+      { label: "Jaona Fahatelo", fic: "Jaona_3" },
+      { label: "Joda", fic: "Joda" },
+      { label: "Apokalypsy", fic: "Apokalypsy" },
+    ]
+
+    window.onload = function () {
+      bokyLabel.forEach(element => {
+        document.getElementById('boky').innerHTML += `<option value="${element.fic}">${element.label}</option>`
+        fic = `./bible_js/${element.fic}.js`
+        Chargeo(fic)
+      })
+    }
+    let bokySelected = null
+    let tokoSelected = null
+    let andinSelected = null
+    
+    function Chargeo(url) {
+      const script = document.createElement('script')
+      script.src = url
+      document.head.appendChild(script)
+    }
+
+    function Makabook(params) {
+      if (params.value=="") {
+        document.getElementById("showBoky").innerText = "Tsy mety"
+      } else {
+        document.getElementById("toko").innerHTML = ""
+        document.getElementById("andin").innerHTML = ""
+        document.getElementById("showBoky").innerText = params.value
+        bokySelected = eval(params.value)
+        console.log(Object.entries(bokySelected).length)
+        for (let index = 1; index <= Object.entries(bokySelected).length; index++) {
+          document.getElementById("toko").innerHTML += `<option value="${index}"> ${index} </option>`
+        }
+      }
+    }
+    function Makatook(params) {
+      document.getElementById("andin").innerHTML = ""
+      tokoSelected = bokySelected[params.value]
+      for (let index = 1; index <= Object.entries(tokoSelected).length; index++) {
+          document.getElementById("andin").innerHTML += `<option value="${index}"> ${index} </option>`
+        }
+    }
+    function Afficher(params) {
+      console.log(params.value);
+      document.querySelector("#soratra").innerHTML = tokoSelected[params.value]
+    }
+
+
+    function Ouvrir() {
+      var makaboky = document.querySelector("#boky").value
+      var makatoko = document.querySelector("#toko").value
+      var makandin = document.querySelector("#andin").value
+
+      console.log(eval(makaboky))
+      if (makaboky == "") {
+        document.querySelector("#showToko").innerHTML = "Tsy mety"
+      } else {
+        document.querySelector("#showBoky").innerHTML = makaboky
+        if (makatoko == "") {
+          document.querySelector("#showToko").innerHTML = "Tsy maitsy asiana TOKO"
+          document.querySelector("#showAndin").innerHTML = ""
+          document.querySelector("#soratra").innerHTML = ""
+        } else if (eval(makaboky)[makatoko] == undefined) {
+          document.querySelector("#showToko").innerHTML = "Tsy misy an'io TOKO io ao"
+          document.querySelector("#showAndin").innerHTML = ""
+          document.querySelector("#soratra").innerHTML = ""
+        } else {
+          document.querySelector("#showToko").innerHTML = makatoko
+          if (makandin == "") {
+            document.querySelector("#showAndin").innerHTML = "Tsy maitsy asiana ANDININY"
+            document.querySelector("#soratra").innerHTML = ""
+          } else if (window[makaboky][makatoko][makandin] == undefined) {
+            document.querySelector("#showAndin").innerHTML = "Tsy misy an'io ANDININY io ao"
+            document.querySelector("#soratra").innerHTML = ""
+          } else {
+            document.querySelector("#soratra").innerHTML = window[makaboky][makatoko][makandin]
+          }
+        }
+      }
+
+
+      /*document.querySelector("#showBoky").innerHTML = makaboky
+      document.querySelector("#showToko").innerHTML = makatoko
+      document.querySelector("#showAndin").innerHTML = makandin*/
+
+    }
+
+  </script>
+
+</head>
+
+<body>
+  <div class="container-fluid">
+    <h1 class="text-primary">NY BAIBOLY</h1>
+    <div class="form-control w-25">
+      <div class="input-group mb-3">
+        <span class="input-group-text">Boky :</span>
+        <select class="form-select" id="boky" onchange="Makabook(this)">
+          <option value="">Safidio boky</option>
+        </select>
+      </div>
+      <div class="input-group mb-3">
+        <span class="input-group-text">Toko :</span>
+        <!-- <input type="text" class="form-control" id="makatoko"> -->
+        <select class="form-select" id="toko" onchange="Makatook(this)" >
+          <option value="">Maka toko</option>
+        </select>
+      </div>
+      <div class="input-group mb-3">
+        <span class="input-group-text">Andininy</span>
+        <!-- <input type="text" class="form-control" id="makandin"> -->
+        <select class="form-select" id="andin"  onchange="Afficher(this)" >
+          <option value="">Maka andin</option>
+        </select>
+      </div>
+      <button class="btn btn-primary w-100" onclick="Ouvrir()">Afficher</button>
+    </div>
+    <h1 id="showBoky" class="text-primary"></h1>
+    <h2 class="text-primary">Toko = <span id="showToko"></span> - Andininy = <span id="showAndin"></span></h2>
+    <h3 id="soratra"></h3>
+  </div>
+
+</body>
+
+</html>

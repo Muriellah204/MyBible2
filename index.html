@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./bootstrap5/font-awesome.min.css">
+    <link rel="stylesheet" href="./icons/css/all.min.css">
+    <link rel="stylesheet" href="./bootstrap5/bootstrap.min.css">
+    <link rel="stylesheet" href="./main.css">
+    <script src="./bible_js/Boky.js"></script>
+    <script src="./bootstrap5/bootstrap.bundle.min.js"></script>
+    <style>
+        h1 {
+      background-color: cyan;
+      text-align: center;
+      color: black;
+      margin: 0;
+    }
+    h2 {
+      background-color: #993955;
+      text-align: center;
+      color: white;
+      padding: 5px 0;
+      margin: 0;
+      border: 4px solid #993955;
+    }
+    #boky,   #toko,    #andin {
+      max-width: 900px;
+      margin: 0 auto;
+      border: 2px solid #993955;
+      height: 80vh;
+      overflow-y: scroll;
+      position: relative;
+      transition: all 500ms; 
+    }
+    .btn {
+      background-color: #9e5253;
+    }
+    .btn:hover {
+      background-color: #ac806b;
+    }
+    .modal-header {
+      background-color: #9e5758;
+    }
+    .list-group-item:hover {
+      background-color: #C16E70;
+      cursor: pointer;
+    }
+    .num{
+      font-weight: bolder;
+      color: #B5B1B2;
+    }
+    .retour{
+      font-size: 2rem;
+      color: azure;
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      padding: 0 10px;
+      background-color: rgba(141, 135, 141, 0.493);
+    }
+    .retour:hover{
+        color: white;
+    }
+    </style>
+    <script>
+    let selectBokyLab, selectBokyFic, selectTokoLab, selectTokoFic, nbToko, nbAndin = null
+    function Loading() {
+      document.getElementById("toko").style.height="0"
+      document.getElementById("andin").style.height="0"
+      document.getElementById("toko").style.borderWidth="0"
+      document.getElementById("andin").style.borderWidth="0"
+
+      document.getElementById("books").innerHTML=""
+      boky.forEach(element => {
+        document.getElementById("books").innerHTML+=`<li class="list-group-item" onclick="KlikBoky('${element.fic}')" >${element.label}</li>`
+        const script = document.createElement("script") //creer une varibale balise script
+        script.src= `./bible_js/${element.fic}.js` //ajouter un src pour la balise script
+        document.head.appendChild(script) //placer le script dans head
+      });
+    }
+
+    function KlikBoky(params) {
+      selectBokyLab=params
+      selectBokyFic=eval(params)
+      Accordeon("boky","toko")
+      document.getElementById("livre").innerText=selectBokyLab
+      nbToko=Object.entries(selectBokyFic).length //pour avoir nombre toko
+      console.log(nbToko);
+
+      document.getElementById("tooks").innerHTML="" //videna foana aloha
+      for (let index = 1; index <= nbToko ; index++) {
+        document.getElementById("tooks").innerHTML+=` <li class="list-group-item" onclick="KlikToko('${index}')" >${index}</li> `
+        
+      }
+    }
+
+    function Accordeon(params1,params2) { //params1 miforitra params2 mivelatra
+      document.getElementById(params1).style.height="0" //miforitra boky
+      setTimeout(() => {
+        document.getElementById(params2).style.height="80vh" //mivelatra toko
+        document.getElementById(params2).style.borderWidth="2px"
+        document.getElementById(params1).style.borderWidth="0"
+      }, 500);
+    }
+
+    function KlikToko(params) {
+      selectTokoLab=params
+      selectTokoFic=selectBokyFic[selectTokoLab]
+      console.log(selectTokoFic);
+      Accordeon("toko","andin")
+      document.getElementById("livreChapitre").innerText=`${selectBokyLab} toko ${selectTokoLab}`
+      nbAndin=Object.entries(selectTokoFic).length
+      console.log(nbAndin);
+
+      document.getElementById("Start").innerHTML=""
+      for (let index = 1; index < nbAndin; index++) {
+        document.getElementById("Start").innerHTML+=`<option value="${index}">${index}</option>`
+      }
+
+      document.getElementById("End").innerHTML=""
+      for (let index = 2; index <= nbAndin; index++) {
+        document.getElementById("End").innerHTML+=`<option value="${index}">${index}</option>`
+      }
+            
+    }
+
+    function RetourBoky() {
+      Accordeon("toko","boky")
+
+    }
+
+    function RetourToko() {
+      Accordeon("andin","toko")
+    }
+
+    function Afficher() {
+      document.getElementById("titre").innerText = "soratra"
+      Start = document.getElementById("Start").value
+      End = document.getElementById("End").value
+      document.getElementById("soratra").innerHTML=""
+      for (let index = Start; index <= End; index++) {
+        document.getElementById("soratra").innerHTML+=`<li class="list-group-item"><span class="num" >${index} - </span> ${selectTokoFic[index]} </li>`
+      }
+      document.getElementById("titre").innerText=`${selectBokyLab} toko ${selectTokoLab} andininy ${Start} @ ${End}`
+    }
+
+    function Changer() {
+      Start = Number(document.getElementById("Start").value) 
+      document.getElementById("End").innerHTML=""
+      for (let index = Start+1 ; index <= nbAndin; index++) {
+        document.getElementById("End").innerHTML+=`<option value="${index}">${index}</option>`
+      }
+    }
+
+  </script>
+</head>
+<header>
+    <section id="nav" class="navbar navbar-expand-sm">
+        <div class="navbar container-fluid">
+            <nav>
+                <ul class="sep">
+                    <div class="icon"><i class="fab fa-buffer"></i></div>
+                        <div class="cont">
+                            <li class="logo"> <span><strong>M</strong></span>y<span><strong>B</strong></span>ible</li>
+                            <p class="text">App biblique</p>
+                        </div>
+                    </div>
+                </ul>
+            </nav>
+    </section>
+</header>
+
+<body onload="Loading()">
+  <div id="boky">
+    <h2>BOKY</h2>
+    <ul class="list-group" id="books">
+      <li class="list-group-item" onclick="KlikBoky('books')" >books</li>
+    </ul>
+  </div>
+  <div id="toko">
+    <div><button type="button" class="btn retour" onclick="RetourBoky()" ><i class="fa fa-arrow-left"></i></button> <h2 id="livre" >toko > .innerText=livre </h2> </div>
+    <ul class="list-group list-group-horizontal flex-wrap" id="tooks">
+      <li class="list-group-item">1</li>
+      <li class="list-group-item">2</li>
+      <li class="list-group-item">3</li>
+      <li class="list-group-item">4</li>
+      <li class="list-group-item">5</li>
+      <li class="list-group-item">6</li>
+      <li class="list-group-item">7</li>
+      <li class="list-group-item">8</li>
+      <li class="list-group-item">9</li>
+      <li class="list-group-item">10</li>
+      <li class="list-group-item">11</li>
+      <li class="list-group-item">12</li>
+      <li class="list-group-item">13</li>
+      <li class="list-group-item">14</li>
+      <li class="list-group-item">15</li>
+      <li class="list-group-item">16</li>
+      <li class="list-group-item">17</li>
+      <li class="list-group-item">18</li>
+      <li class="list-group-item">19</li>
+      <li class="list-group-item">20</li>
+    </ul>
+  </div>
+  <div id="andin">
+    <div><button type="button" class="btn retour" onclick="RetourToko()" ><i class="fa fa-arrow-left"></i></button> <h2 id="livreChapitre" class="text-white" >andin > .innerText=livreChapitre </h2> </div>
+    <form class="d-flex">
+      <div class="input-group">
+        <span class="input-group-text">Start</span>
+        <select class="form-select form-select-lg" id="Start" onchange="Changer()"> <!-- menu deroulante -->
+
+        </select>
+      </div>
+      <div class="input-group">
+        <span class="input-group-text">End</span>
+        <select class="form-select form-select-lg" id="End" >
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="6">9</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+      <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#myModal" onclick="Afficher()" >Afficher</button>
+      <!-- The Modal -->
+      <div class="modal fade" id="myModal">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+          <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+              <h4 class="modal-title text-white" id="titre">titre</h4>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+              <ul class="list-group text-white" id="soratra" >
+                <li class="list-group-item"><span class="num" >1 - </span> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio fugit quas quos quidem. Aut, est, odio similique magnam ex eaque sint maxime assumenda dolore reprehenderit tempore nemo placeat id harum.</li>
+                <li class="list-group-item"><span class="num" >2 - </span> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio fugit quas quos quidem. Aut, est, odio similique magnam ex eaque sint maxime assumenda dolore reprehenderit tempore nemo placeat id harum.</li>
+                <li class="list-group-item"><span class="num" >3 - </span> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio fugit quas quos quidem. Aut, est, odio similique magnam ex eaque sint maxime assumenda dolore reprehenderit tempore nemo placeat id harum.</li>
+                <li class="list-group-item"><span class="num" >4 - </span> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio fugit quas quos quidem. Aut, est, odio similique magnam ex eaque sint maxime assumenda dolore reprehenderit tempore nemo placeat id harum.</li>
+                <li class="list-group-item"><span class="num" >5 - </span> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio fugit quas quos quidem. Aut, est, odio similique magnam ex eaque sint maxime assumenda dolore reprehenderit tempore nemo placeat id harum.</li>
+              </ul>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+              <button type="button" class="btn text-white" data-bs-dismiss="modal">Close</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>

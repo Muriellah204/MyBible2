@@ -1,0 +1,21 @@
+<div class="bg-[url('/img/hero.jpg')] bg-cover bg-center h-96">
+  Contenu par dessus
+</div>
+
+<div class="bg-[url('https://images.unsplash.com/photo-xxx')] bg-no-repeat bg-cover">
+  Image externe
+</div>
+
+<div class="bg-cover bg-center bg-no-repeat" style="background-image: url('/img/bg.jpg')">
+  Avec style inline
+</div>
+
+<section class="bg-[url('/hero.jpg')] bg-cover bg-center">
+  <div class="bg-black/50 h-screen flex items-center justify-center">
+    <h1 class="text-white text-6xl font-bold">Titre</h1>
+  </div>
+</section>
+
+<div class="bg-gradient-to-r from-blue-500 to-purple-600 h-32"></div>
+<div class="bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500 h-32"></div>
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="./tailwind.js"></script>
+</head>
+
+<body>
+  <img src="./img1.jpg" alt="" class="w-full">
+  <div class="bg-[url('./img1.jpg')] bg-cover bg-center h-96">
+    Contenu par dessus
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div class="bg-blue-400">Item</div>
+    <div class="bg-blue-500">Item</div>
+    <div class="bg-blue-600">Item</div>
+    <div class="bg-blue-700">Item</div>
+  </div>
+  <div class="flex flex-wrap gap-4">
+    <div class="w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] bg-gray-200 p-4">
+      Col 1
+    </div>
+    <div class="w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] bg-gray-200 p-4">
+      Col 2
+    </div>
+    <div class="w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] bg-gray-200 p-4">
+      Col 3
+    </div>
+    <div class="w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] bg-gray-200 p-4">
+      Col 4
+    </div>
+  </div>
+</body>
+
+</html>
